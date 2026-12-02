@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Animated medallion data pipeline: Sources to Bronze to Silver to Gold to Insight">
+  <title>Medallion pipeline — Sources → Bronze → Silver → Gold → Insight</title>
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="flow" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="0.3" stop-color="#cd7f32"/>
+      <stop offset="0.55" stop-color="#c0c0c0"/>
+      <stop offset="0.78" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#3fb950"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" x2="1">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#3fb950"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .step { font-size: 11px; fill: #8b949e; letter-spacing: 1.5px; }
+    .name { font-size: 15px; font-weight: 700; }
+    .sub  { font-size: 11px; fill: #8b949e; }
+    .foot { font-size: 12px; fill: #8b949e; }
+  </style>
+
+  <!-- canvas -->
+  <rect x="1" y="1" width="898" height="298" rx="14" fill="#0d1117" stroke="#30363d"/>
+
+  <!-- header -->
+  <text x="24" y="34" class="mono" font-size="13" fill="#c9d1d9">medallion_pipeline<tspan fill="#8b949e">.run(env=</tspan><tspan fill="#a5d6ff">"prod"</tspan><tspan fill="#8b949e">)</tspan></text>
+  <circle cx="824" cy="29" r="5" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="836" y="34" class="mono" font-size="12" fill="#3fb950">LIVE</text>
+
+  <!-- flow line (behind nodes) -->
+  <line x1="95" y1="140" x2="815" y2="140" stroke="#21262d" stroke-width="6" stroke-linecap="round"/>
+  <line x1="95" y1="140" x2="815" y2="140" stroke="url(#flow)" stroke-width="2" stroke-dasharray="6 10" opacity="0.9">
+    <animate attributeName="stroke-dashoffset" from="32" to="0" dur="0.8s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- data packets -->
+  <g filter="url(#glow)">
+    <circle r="4.5" fill="#58a6ff"><animateMotion path="M95,140 L815,140" dur="5s" begin="0s" repeatCount="indefinite"/></circle>
+    <circle r="4.5" fill="#79c0ff"><animateMotion path="M95,140 L815,140" dur="5s" begin="1s" repeatCount="indefinite"/></circle>
+    <circle r="4.5" fill="#58a6ff"><animateMotion path="M95,140 L815,140" dur="5s" begin="2s" repeatCount="indefinite"/></circle>
+    <circle r="4.5" fill="#79c0ff"><animateMotion path="M95,140 L815,140" dur="5s" begin="3s" repeatCount="indefinite"/></circle>
+    <circle r="4.5" fill="#58a6ff"><animateMotion path="M95,140 L815,140" dur="5s" begin="4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- nodes: each pulses as packets pass through -->
+  <!-- 01 SOURCES -->
+  <g class="mono">
+    <text x="95" y="90" text-anchor="middle" class="step">01 · SOURCE</text>
+    <rect x="30" y="103" width="130" height="74" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="1;0.35;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+    <text x="95" y="137" text-anchor="middle" class="name" fill="#58a6ff">Sources</text>
+    <text x="95" y="157" text-anchor="middle" class="sub">ERP · CRM · APIs</text>
+    <text x="95" y="205" text-anchor="middle" class="sub">ADF ingestion</text>
+  </g>
+
+  <!-- 02 BRONZE -->
+  <g class="mono">
+    <text x="275" y="90" text-anchor="middle" class="step">02 · BRONZE</text>
+    <rect x="210" y="103" width="130" height="74" rx="12" fill="#0d1117" stroke="#cd7f32" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="1s" begin="0.25s" repeatCount="indefinite"/>
+    </rect>
+    <text x="275" y="137" text-anchor="middle" class="name" fill="#cd7f32">Bronze</text>
+    <text x="275" y="157" text-anchor="middle" class="sub">raw · immutable</text>
+    <text x="275" y="205" text-anchor="middle" class="sub">Delta Lake</text>
+  </g>
+
+  <!-- 03 SILVER -->
+  <g class="mono">
+    <text x="455" y="90" text-anchor="middle" class="step">03 · SILVER</text>
+    <rect x="390" y="103" width="130" height="74" rx="12" fill="#0d1117" stroke="#c0c0c0" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="1s" begin="0.5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="455" y="137" text-anchor="middle" class="name" fill="#c0c0c0">Silver</text>
+    <text x="455" y="157" text-anchor="middle" class="sub">clean · conformed</text>
+    <text x="455" y="205" text-anchor="middle" class="sub">Databricks · PySpark</text>
+  </g>
+
+  <!-- 04 GOLD -->
+  <g class="mono">
+    <text x="635" y="90" text-anchor="middle" class="step">04 · GOLD</text>
+    <rect x="570" y="103" width="130" height="74" rx="12" fill="#0d1117" stroke="#d4af37" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="1s" begin="0.75s" repeatCount="indefinite"/>
+    </rect>
+    <text x="635" y="137" text-anchor="middle" class="name" fill="#d4af37">Gold</text>
+    <text x="635" y="157" text-anchor="middle" class="sub">analytics-ready</text>
+    <text x="635" y="205" text-anchor="middle" class="sub">business logic</text>
+  </g>
+
+  <!-- 05 INSIGHT -->
+  <g class="mono">
+    <text x="815" y="90" text-anchor="middle" class="step">05 · SERVE</text>
+    <rect x="750" y="103" width="130" height="74" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="1s" begin="1s" repeatCount="indefinite"/>
+    </rect>
+    <text x="815" y="137" text-anchor="middle" class="name" fill="#3fb950">Insight</text>
+    <text x="815" y="157" text-anchor="middle" class="sub">dashboards</text>
+    <text x="815" y="205" text-anchor="middle" class="sub">Synapse → Power BI</text>
+  </g>
+
+  <!-- footer: run progress -->
+  <rect x="24" y="240" width="852" height="4" rx="2" fill="#21262d"/>
+  <rect x="24" y="240" width="0" height="4" rx="2" fill="url(#bar)">
+    <animate attributeName="width" values="0;852;852" keyTimes="0;0.85;1" dur="5s" repeatCount="indefinite"/>
+  </rect>
+  <text x="24" y="272" class="mono foot">▸ idempotent MERGE · quality gates between layers · incremental loads · failure alerting</text>
+</svg>

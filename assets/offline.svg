@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 900 170" width="900" height="170" role="img" aria-label="Fun facts about Mohan">
+<title>Off the keyboard — fun facts</title>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}</style>
+<defs><linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs>
+<rect x="1" y="1" width="898" height="168" rx="14" fill="#0d1117" stroke="#30363d"/>
+<rect x="1" y="1" width="6" height="168" rx="3" fill="url(#edge)"/>
+<text x="32" y="34" class="m" font-size="12" fill="#8b949e" letter-spacing="2">OFF THE KEYBOARD</text>
+<g opacity="1">
+<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0.0000;0.1476;0.1667;0.9810;1.0000" dur="21.0s" repeatCount="indefinite"/>
+<text x="32" y="112" font-size="54">🏊</text>
+<text x="118" y="92" class="s" font-size="26" font-weight="700" fill="#e6edf3">Training for a triathlon &amp; Hyrox</text>
+<text x="118" y="122" class="m" font-size="14" fill="#8b949e">boxing · running · swimming · calisthenics</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1667;0.1857;0.3143;0.3333;1.0000" dur="21.0s" repeatCount="indefinite"/>
+<text x="32" y="112" font-size="54">🎸</text>
+<text x="118" y="92" class="s" font-size="26" font-weight="700" fill="#e6edf3">Learning guitar &amp; singing</text>
+<text x="118" y="122" class="m" font-size="14" fill="#8b949e">the one system I can't debug with print statements</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3333;0.3524;0.4810;0.5000;1.0000" dur="21.0s" repeatCount="indefinite"/>
+<text x="32" y="112" font-size="54">✈️</text>
+<text x="118" y="92" class="s" font-size="26" font-weight="700" fill="#e6edf3">A new trip every ~6 weeks</text>
+<text x="118" y="122" class="m" font-size="14" fill="#8b949e">the goal: work from anywhere, explore everywhere</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.5000;0.5190;0.6476;0.6667;1.0000" dur="21.0s" repeatCount="indefinite"/>
+<text x="32" y="112" font-size="54">🖐️</text>
+<text x="118" y="92" class="s" font-size="26" font-weight="700" fill="#e6edf3">Built a gesture-controlled mouse in college</text>
+<text x="118" y="122" class="m" font-size="14" fill="#8b949e">H.O.V.E.R — Hand Operated Virtual External Remote</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6667;0.6857;0.8143;0.8333;1.0000" dur="21.0s" repeatCount="indefinite"/>
+<text x="32" y="112" font-size="54">🚀</text>
+<text x="118" y="92" class="s" font-size="26" font-weight="700" fill="#e6edf3">Intern → Senior Data Engineer in &lt; 2 years</text>
+<text x="118" y="122" class="m" font-size="14" fill="#8b949e">most experienced engineer on an enterprise lakehouse</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.8333;0.8524;0.9810;1.0000" dur="21.0s" repeatCount="indefinite"/>
+<text x="32" y="112" font-size="54">🎤</text>
+<text x="118" y="92" class="s" font-size="26" font-weight="700" fill="#e6edf3">Dream: speak on a TED stage</text>
+<text x="118" y="122" class="m" font-size="14" fill="#8b949e">teaching what I build, to rooms that build too</text>
+</g>
+<circle cx="778" cy="30" r="4" fill="#30363d"/>
+<circle cx="778" cy="30" r="4" fill="#58a6ff" opacity="1"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0.0000;0.1476;0.1667;0.9810;1.0000" dur="21.0s" repeatCount="indefinite"/></circle>
+<circle cx="796" cy="30" r="4" fill="#30363d"/>
+<circle cx="796" cy="30" r="4" fill="#58a6ff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.1667;0.1857;0.3143;0.3333;1.0000" dur="21.0s" repeatCount="indefinite"/></circle>
+<circle cx="814" cy="30" r="4" fill="#30363d"/>
+<circle cx="814" cy="30" r="4" fill="#58a6ff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.3333;0.3524;0.4810;0.5000;1.0000" dur="21.0s" repeatCount="indefinite"/></circle>
+<circle cx="832" cy="30" r="4" fill="#30363d"/>
+<circle cx="832" cy="30" r="4" fill="#58a6ff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.5000;0.5190;0.6476;0.6667;1.0000" dur="21.0s" repeatCount="indefinite"/></circle>
+<circle cx="850" cy="30" r="4" fill="#30363d"/>
+<circle cx="850" cy="30" r="4" fill="#58a6ff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.0000;0.6667;0.6857;0.8143;0.8333;1.0000" dur="21.0s" repeatCount="indefinite"/></circle>
+<circle cx="868" cy="30" r="4" fill="#30363d"/>
+<circle cx="868" cy="30" r="4" fill="#58a6ff" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0.0000;0.8333;0.8524;0.9810;1.0000" dur="21.0s" repeatCount="indefinite"/></circle>
+</svg>

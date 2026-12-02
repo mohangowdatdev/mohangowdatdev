@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Animated terminal introducing Mohan Gowda T">
+  <title>~/mohan — whoami</title>
+  <!--
+    Every line reveals left-to-right on a shared 16s loop.
+    Each <rect> inside a clipPath grows from 0 to full width between its two keyTimes,
+    which reads as typing in a monospace font. All animations share dur=16s so the
+    whole sequence restarts together.
+  -->
+  <defs>
+    <clipPath id="c1"><rect x="40" y="66"  height="24" width="0"><animate attributeName="width" values="0;0;260;260"  keyTimes="0;0.02;0.08;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c2"><rect x="40" y="94"  height="24" width="0"><animate attributeName="width" values="0;0;820;820"  keyTimes="0;0.10;0.11;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c3"><rect x="40" y="134" height="24" width="0"><animate attributeName="width" values="0;0;300;300"  keyTimes="0;0.16;0.23;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c4"><rect x="40" y="162" height="24" width="0"><animate attributeName="width" values="0;0;820;820"  keyTimes="0;0.25;0.26;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c5"><rect x="40" y="202" height="24" width="0"><animate attributeName="width" values="0;0;420;420"  keyTimes="0;0.31;0.40;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c6"><rect x="40" y="230" height="24" width="0"><animate attributeName="width" values="0;0;820;820"  keyTimes="0;0.43;0.58;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c7"><rect x="40" y="270" height="24" width="0"><animate attributeName="width" values="0;0;260;260"  keyTimes="0;0.63;0.70;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c8"><rect x="40" y="298" height="24" width="0"><animate attributeName="width" values="0;0;820;820"  keyTimes="0;0.72;0.73;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+  </defs>
+
+  <style>
+    .t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 16px; }
+    .p { fill: #3fb950; }      /* prompt */
+    .c { fill: #c9d1d9; }      /* command */
+    .o { fill: #8b949e; }      /* output */
+    .k { fill: #79c0ff; }      /* highlight */
+    .ok { fill: #3fb950; }
+    .b { fill: #cd7f32; } .s { fill: #c0c0c0; } .g { fill: #d4af37; }
+  </style>
+
+  <!-- window -->
+  <rect x="1" y="1" width="898" height="328" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <path d="M1 15 a14 14 0 0 1 14 -14 h870 a14 14 0 0 1 14 14 v21 h-898 z" fill="#161b22"/>
+  <circle cx="24" cy="19" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="19" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="19" r="6" fill="#27c93f"/>
+  <text x="450" y="24" text-anchor="middle" class="t" font-size="13" fill="#8b949e">mohan@bangalore: ~</text>
+
+  <!-- 1: whoami -->
+  <text x="40" y="84" class="t" clip-path="url(#c1)"><tspan class="p">➜ ~</tspan><tspan class="c"> whoami</tspan></text>
+  <text x="40" y="112" class="t" clip-path="url(#c2)"><tspan class="k">Mohan Gowda T</tspan><tspan class="o"> — Senior Data Engineer @ InclinedPlane · Bangalore</tspan></text>
+
+  <!-- 2: stack -->
+  <text x="40" y="152" class="t" clip-path="url(#c3)"><tspan class="p">➜ ~</tspan><tspan class="c"> cat stack.txt</tspan></text>
+  <text x="40" y="180" class="t o" clip-path="url(#c4)">azure · databricks · pyspark · delta lake · synapse · power bi</text>
+
+  <!-- 3: pipeline run -->
+  <text x="40" y="220" class="t" clip-path="url(#c5)"><tspan class="p">➜ ~</tspan><tspan class="c"> ./pipeline --run --env prod</tspan></text>
+  <text x="40" y="248" class="t" clip-path="url(#c6)"><tspan class="b">[bronze]</tspan><tspan class="o"> ingest </tspan><tspan class="ok">✓</tspan><tspan class="s">   [silver]</tspan><tspan class="o"> clean </tspan><tspan class="ok">✓</tspan><tspan class="g">   [gold]</tspan><tspan class="o"> publish </tspan><tspan class="ok">✓</tspan></text>
+
+  <!-- 4: next -->
+  <text x="40" y="288" class="t" clip-path="url(#c7)"><tspan class="p">➜ ~</tspan><tspan class="c"> echo $NEXT</tspan></text>
+  <text x="40" y="316" class="t k" clip-path="url(#c8)">applied AI · LLM systems · shipping Earlybird</text>
+
+  <!-- blinking cursor that follows the last line -->
+  <rect x="455" y="302" width="10" height="18" fill="#c9d1d9" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;1;0;1;0;1;0" keyTimes="0;0.74;0.77;0.80;0.83;0.86;0.89;0.92;0.95;1" dur="16s" repeatCount="indefinite"/>
+  </rect>
+</svg>

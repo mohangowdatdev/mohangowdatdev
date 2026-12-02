@@ -1,0 +1,79 @@
+# .github/workflows/profile-animations.yml
+# Builds every auto-generated animation for the profile README and publishes them
+# to the `output` branch in one push (one publish step = no branch overwrite races):
+#   - Snake eating the contribution grid      (Platane/snk)
+#   - Pac-Man + Breakout contribution games   (abozanona/pacman-contribution-graph)
+#   - 3D isometric contribution calendar      (yoshi389111/github-profile-3d-contrib)
+#
+# First run: Actions tab → "Profile Animations" → Run workflow.
+# If a run fails on permissions: Settings → Actions → General → Workflow permissions
+# → "Read and write permissions".
+
+name: Profile Animations
+
+on:
+  schedule:
+    - cron: "30 0 * * *"     # daily, 06:00 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-animations.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-animations
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Pac-Man + Breakout
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: "pacman,breakout"
+
+      - name: 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Collect outputs
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [ -d profile-3d-contrib ]; then
+            cp profile-3d-contrib/*.svg dist/
+          else
+            echo "::warning::3D contrib produced no output"
+          fi
+          echo "Files to publish:"
+          ls -la dist
+          # Fail loudly if nothing was generated, instead of wiping the output branch
+          [ -n "$(ls -A dist)" ] || { echo "::error::dist is empty"; exit 1; }
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "chore: refresh profile animations"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
