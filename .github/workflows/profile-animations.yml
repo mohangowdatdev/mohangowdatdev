@@ -43,6 +43,11 @@ jobs:
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
 
+      # snk runs in a Docker container as root, so dist/ comes out root-owned.
+      # Hand it back to the runner user so the next (non-Docker) steps can write into it.
+      - name: Fix dist ownership
+        run: sudo chown -R "$(id -u):$(id -g)" dist
+
       - name: Pac-Man + Breakout
         uses: abozanona/pacman-contribution-graph@main
         with:
@@ -58,6 +63,8 @@ jobs:
       - name: Collect outputs
         run: |
           set -euo pipefail
+          # The 3D action may also run as root; normalise ownership before copying
+          sudo chown -R "$(id -u):$(id -g)" dist profile-3d-contrib 2>/dev/null || true
           mkdir -p dist
           if [ -d profile-3d-contrib ]; then
             cp profile-3d-contrib/*.svg dist/
